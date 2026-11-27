@@ -1,0 +1,24 @@
+{
+  "ub_limit_kb": 192,
+  "variables": {
+    "BT": 64,
+    "K": 256,
+    "V": 512,
+    "BUFFER_NUM": 1,
+    "FP32": 4,
+    "DT": 2
+  },
+  "buffers": [
+    {"name": "inQue1", "expr": "BUFFER_NUM * BT * 128 * FP32", "note": "K-block staging, K_BLOCK=128"},
+    {"name": "inQue2", "expr": "BUFFER_NUM * BT * 128 * FP32", "note": "second staging"},
+    {"name": "outQue1", "expr": "BUFFER_NUM * BT * 128 * DT", "note": "output staging"},
+    {"name": "calcBuf1", "expr": "BT * 8 * FP32", "note": "reduction temp"},
+    {"name": "calcBuf2", "expr": "BT * 8 * FP32", "note": "reduction temp"},
+    {"name": "maskBuf", "expr": "64 * 64 * FP32", "note": "mask"},
+    {"name": "dgBuf", "expr": "BT * 8 * FP32", "note": "dg temp"},
+    {"name": "scratchA", "expr": "BT * 64 * FP32", "note": "K-block scratch"},
+    {"name": "scratchB", "expr": "BT * 64 * FP32", "note": "K-block scratch"},
+    {"name": "scratchC", "expr": "BT * 64 * FP32", "note": "K-block scratch"},
+    {"name": "scratchD", "expr": "BT * 64 * FP32", "note": "K-block scratch"}
+  ]
+}
